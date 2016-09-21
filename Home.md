@@ -2,6 +2,7 @@
 
 * Make sure an inventory or storage system has at least a certain number of some item and if it goes below craft new items
 * Automatically craft items on request. Even when some of the ingredients need to be crafted as well (recursive autocrafting)
+* Automate more complicated crafting systems as long as they have a way to accept ingredients and react to redstone
 * Regulate the amount of liquid in a tank (useful for Deep Resonance lava tank which needs to be between 40 and 60%)
 * On request, generate a bunch of materials
 * Regulate power generation based on various factors. Like if there is enough charcoal in system switch to coal generators, otherwise enable backup power bank and give alarm to player

@@ -12,3 +12,14 @@
 * Collection statistics and display on rftools screens: count how many items some farm produced
 * Program mini games like memory, mastermind, ...
 * Much more...
+
+# Plans for the future
+
+* Network booster to extend the range of a networked processor from 17x17x17 to 33x33x33
+* Support for networked processors to communicate (send messages) to each other
+* Hand-held crafting station so you can remotely order things to be crafted
+* Hand-held processor controller so you can issue commands and do things with a processor remotely
+* Support for reading damage values from itemstacks so that you can do things based on that
+* More fluid support, including opcodes to move around fluids
+* Possibly integrate with the RFTools storage scanner so that you can autocraft from there
+* Support for reading TESLA power values

@@ -8,6 +8,7 @@
 * Regulate power generation based on various factors. Like if there is enough charcoal in system switch to coal generators, otherwise enable backup power bank and give alarm to player
 * Regulate the timing of an Endergenic powergenerator
 * Sort items based on various factors. For example, if you have a tree form you could let a part of the logs go to furnaces for charcoal production, a part of the logs to your storage for general crafting. Similarly for the rftools spawner you can have part of the wheat that is produced go to the spawner and the rest to craft bread
+* Precisely control the amount of materials to feed into the matter beamers for the rftools spawner so that nothing is lost
 * Collection statistics and display on rftools screens: count how many items some farm produced
 * Program mini games like memory, mastermind, ...
 * Much more...

@@ -6,6 +6,7 @@
 * Regulate the amount of liquid in a tank (useful for Deep Resonance lava tank which needs to be between 40 and 60%)
 * On request, generate a bunch of materials
 * Regulate power generation based on various factors. Like if there is enough charcoal in system switch to coal generators, otherwise enable backup power bank and give alarm to player
+* Regulate RCL fluid handling for Deep Resonance using the four opcodes that Deep Resonance adds
 * Regulate the timing of an Endergenic powergenerator
 * Sort items based on various factors. For example, if you have a tree form you could let a part of the logs go to furnaces for charcoal production, a part of the logs to your storage for general crafting. Similarly for the rftools spawner you can have part of the wheat that is produced go to the spawner and the rest to craft bread
 * Precisely control the amount of materials to feed into the matter beamers for the rftools spawner so that nothing is lost
@@ -19,7 +20,6 @@
 * Support for networked processors to communicate (send messages) to each other
 * Hand-held crafting station so you can remotely order things to be crafted
 * Hand-held processor controller so you can issue commands and do things with a processor remotely
-* Support for reading damage values from itemstacks so that you can do things based on that
 * More fluid support, including opcodes to move around fluids
 * Possibly integrate with the RFTools storage scanner so that you can autocraft from there
 * Support for reading TESLA power values

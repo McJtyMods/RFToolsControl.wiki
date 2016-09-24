@@ -26,4 +26,4 @@
 
 # Programs
 
-Autocraft program: [Autocraft]
+Autocraft program: [[Autocraft]]

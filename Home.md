@@ -23,3 +23,7 @@
 * More fluid support, including opcodes to move around fluids
 * Possibly integrate with the RFTools storage scanner so that you can autocraft from there
 * Support for reading TESLA power values
+
+# Programs
+
+Autocraft program: [Autocraft]

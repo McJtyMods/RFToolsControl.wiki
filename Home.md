@@ -32,3 +32,4 @@
 * Variables and slot indices start counting at 0. So the first slot that is available for your program is at index 0. Same for variables.
 * Think before you add too many cores to a processor. If there are multiple cores then multiple programs can run at the same time. And sometimes that may give weird results if your programs are not designed to run multiple times.
 * Use 'db debug' in the processor console to enable debug mode. This will halt your programs and allow you to single step through them (db s <core>) or show the current last value (db last). You can also resume the programs with 'db resume'
+* Wherever you can input integers you can also input them in hexadecimal format like this: $aabc03af. This can be useful when you want to input a color code. For example the color green with no transparency would be: $ff00ff00

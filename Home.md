@@ -17,8 +17,6 @@
 
 # Plans for the future
 
-* Network booster to extend the range of a networked processor from 17x17x17 to 33x33x33
-* Support for networked processors to communicate (send messages) to each other
 * Hand-held crafting station so you can remotely order things to be crafted
 * Hand-held processor controller so you can issue commands and do things with a processor remotely
 * More fluid support, including opcodes to move around fluids

@@ -23,6 +23,21 @@
 * Possibly integrate with the RFTools storage scanner so that you can autocraft from there
 * Support for reading TESLA power values
 
+# How does a Processor actually work?
+
+In this section I try to clarify how a processor works and how programs run on such a processor. Let us first go over some terminology:
+
+* Processor: this is the central computer which does all the work. It supports 6 _card slots_ and 16 _expansion slots_. Card slots can contain _program cards_ and expansion slots can contain _cpu cores_.
+* Cpu Core: every cpu core can run a single _program_ at any time. So to run multiple programs at the same time you need multiple cores. Note that you can still have multiple 'programs' on a program card without requiring multiple cores. They just can't run at the same time but they can still run when no other is running.
+* Program: a program is code that is currently executing. Every core can run one program. A program is typically created as the result of an _event_ firing.
+* Event: an event is a special opcode that indicates the start of a program. When the condition of the event is satisfied a new program is created (provided there is a free cpu core) and the program is allocated to that core where it can start executing.
+* Card slot: as indicated above card slots can contain program cards.
+* Program Card: a program card represents a grid with opcodes. There can be multiple events on a program card (which could be seen as different programs but that's not 100% accurate as a single program can have multiple event entry points).
+
+Given the terminology above it is important to realize that there is not always a 1 by 1 relationship between an event on a program card and a running program. An example to clarify this:
+
+Lets say we have a Processor with 3 cores and one program card that contains a single event (and some opcodes connected to that event) that triggers when the processor gets a redstone signal. Let's also say that this program needs several seconds to run (i.e. it has a 'delay' opcode for example). What happens if you quickly give the processor 4 redstone signals? The event will fire four times. The first three times there will be a core available to run the program on. So that means that the three cores each get a new running program all originating from the same event on the program card. For the fourth event there was no free core so it will be put in a queue. As soon as a core is available (i.e. one of the three programs finishes running) it will get assigned to that core and the fourth program is created. This example shows that a single event on a single card can still cause multiple programs to run. Sometimes this is not intended and that's why there are ways to solve this problem. More on this later.
+
 # Tips and Tricks
 
 * In the programmer GUI you can use the ctrl key to select opcodes or you can ctrl-double click to select an entire sequence of opcodes. You can then use Ctrl-C (copy) or Ctrl-X (cut) that sequence and use Ctrl-V (paste) to paste it elsewhere. It will be put as a JSON string in the clipboard so this is also a way to share programs.

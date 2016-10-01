@@ -27,6 +27,10 @@
 * Possibly integrate with the RFTools storage scanner so that you can autocraft from there
 * Support for reading TESLA power values
 
+
+***
+
+
 # How does a Processor actually work?
 
 In this section I try to clarify how a processor works and how programs run on such a processor. Let us first go over some terminology:

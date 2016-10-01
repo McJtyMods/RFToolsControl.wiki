@@ -57,27 +57,27 @@ The example above demonstrates a situation that is sometimes ok but in many case
 
 In the Processor console you can type various commands. Here is a list of all commands and what they do:
 
-* clear: clear the console output
-* stop: stop all running programs
-* reset: stop all running programs, clear all locks, remove all queued events, remove all pending craft requests, clear all redstone outputs, and remove all graphics operations
-* list: show information about all cores, locks and events
-* signal <name>: send a signal. If there is a program card with a signal event that corresponds with that name then it will execute. This is an easy way to have programs to initialize the processor (i.e. set certain variables and such)
-* net: see below for network related commands
-* db: see below for debugging commands
+* **clear**: clear the console output
+* **stop**: stop all running programs
+* **reset**: stop all running programs, clear all locks, remove all queued events, remove all pending craft requests, clear all redstone outputs, and remove all graphics operations
+* **list**: show information about all cores, locks and events
+* **signal <name>**: send a signal. If there is a program card with a signal event that corresponds with that name then it will execute. This is an easy way to have programs to initialize the processor (i.e. set certain variables and such)
+* **net**: see below for network related commands
+* **db**: see below for debugging commands
 
 There are several programs for networking. These need a network card:
 
-* net setup <channel name>: setup the network with the given channel name. This will scan all network nodes in a 17x17x17 area (or 33x33x33 if you have an advanced network card) and if they match the channel name (case sensitive!) then they will be connected. This will also look for crafting stations in that area.
-* net list: list all nodes currently connected to the processor
-* net info: show channel name and number of nodes
+* **net setup <channel name>**: setup the network with the given channel name. This will scan all network nodes in a 17x17x17 area (or 33x33x33 if you have an advanced network card) and if they match the channel name (case sensitive!) then they will be connected. This will also look for crafting stations in that area.
+* **net list**: list all nodes currently connected to the processor
+* **net info**: show channel name and number of nodes
 
 Debugging commands:
 
-* db debug <core>: set the specified core in debug mode. If no core was specified then all cores will be set to debug mode. In debug mode all programs run one step at a time (with the 'db s' command) so you can closely examine what is going on
-* db resume <core>: resume the specified core so it runs normally again. Or resume all cores if no core was specified
-* db info: for all cores that are currently in debug mode this shows the next instruction that is about to be executed
-* db last <core>: show the last value (the result of the last opcode) for the core. If no core was specified show the last value for all cores
-* dp s <core>: proceed to the next instruction. This will execute the current instruction for that core and set the instruction pointer to the next instruction. If only one core is in debug mode then you don't have to specify the core
+* **db debug <core>**: set the specified core in debug mode. If no core was specified then all cores will be set to debug mode. In debug mode all programs run one step at a time (with the 'db s' command) so you can closely examine what is going on
+* **db resume <core>**: resume the specified core so it runs normally again. Or resume all cores if no core was specified
+* **db info**: for all cores that are currently in debug mode this shows the next instruction that is about to be executed
+* **db last <core>**: show the last value (the result of the last opcode) for the core. If no core was specified show the last value for all cores
+* **dp s <core>**: proceed to the next instruction. This will execute the current instruction for that core and set the instruction pointer to the next instruction. If only one core is in debug mode then you don't have to specify the core
 
 
 ***

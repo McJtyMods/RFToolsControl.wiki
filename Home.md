@@ -34,9 +34,10 @@ In this section I try to clarify how a processor works and how programs run on s
 * Processor: this is the central computer which does all the work. It supports 6 _card slots_ and 16 _expansion slots_. Card slots can contain _program cards_ and expansion slots can contain _cpu cores_.
 * Cpu Core: every cpu core can run a single _program_ at any time. So to run multiple programs at the same time you need multiple cores. Note that you can still have multiple 'programs' on a program card without requiring multiple cores. They just can't run at the same time but they can still run when no other is running.
 * Program: a program is code that is currently executing. Every core can run one program. A program is typically created as the result of an _event_ firing.
-* Event: an event is a special opcode that indicates the start of a program. When the condition of the event is satisfied a new program is created (provided there is a free cpu core) and the program is allocated to that core where it can start executing.
+* Opcode sequence: an opcode sequence is a series of opcodes on a program card. Typically an opcode sequence starts with at least one event. If it doesn't then that sequence can never run as a program
+* Event: an event is a special opcode that indicates the start of a program. When the condition of the event is satisfied a new program is created (provided there is a free cpu core) and the program is allocated to that core where it can start executing. The program will start executing at the event location and proceed to handle the rest of the attached opcode sequence.
 * Card slot: as indicated above card slots can contain program cards.
-* Program Card: a program card represents a grid with opcodes. There can be multiple events on a program card (which could be seen as different programs but that's not 100% accurate as a single program can have multiple event entry points).
+* Program Card: a program card represents a grid with opcodes. There can be multiple events on a program card (which could be seen as different programs but that's not 100% accurate as a single program can have multiple event entry points). These events are typically connected to an opcode sequence.
 
 Given the terminology above it is important to realize that there is not always a 1 by 1 relationship between an event on a program card and a running program. An example to clarify this:
 
@@ -48,6 +49,35 @@ The example above demonstrates a situation that is sometimes ok but in many case
 * The easiest (but most restrictive) solution is to enable the _Exclusive_ mode on the Processor. In that mode core X can only run programs from card X. So in the example above that would mean that only the first core will be able to run that event since the other two cores have no associated program card. This solution is good if you have programs that you really want to make sure only run one time but you still want to be able to run them at the same time with other programs on other cards.
 * Another solution is to mark the event on our card as 'single'. Every event has an optional parameter that is disabled by default. If you set this parameter to true then when this event fires the event cannot fire again until the resulting program finishes executing. With this solution every event can only run once at the same time but it can run on any core. In the example above this would mean that the four redstone signals would have to wait on each other and the four programs would run one after another. But other programs would be able to run on any other available core.
 * The most complicated solution is to make sure your program doesn't mind running multiple times. For the recursive autocrafting program you want to do this because otherwise you will need to duplicate the program a lot to do this effectively. The problem is that such programs often need variables and slots and when multiple instances of that program run at the same time they can overwrite their data. To prevent this there is a lock system that you can use. When your program wants to start accessing the slots or variables you set the lock. If the lock was already set (by another instance of your program) then your program will wait (but it will stay allocated to the core(!)). If the lock is available the program will obtain the lock and it will execute. This solution is a bit more complicated and you have to make sure to release the lock in all cases. If you don't the Processor may end up being locked up (you can use 'reset' to clear this situation)
+
+
+***
+
+# Commands
+
+In the Processor console you can type various commands. Here is a list of all commands and what they do:
+
+* clear: clear the console output
+* stop: stop all running programs
+* reset: stop all running programs, clear all locks, remove all queued events, remove all pending craft requests, clear all redstone outputs, and remove all graphics operations
+* list: show information about all cores, locks and events
+* signal <name>: send a signal. If there is a program card with a signal event that corresponds with that name then it will execute. This is an easy way to have programs to initialize the processor (i.e. set certain variables and such)
+* net: see below for network related commands
+* db: see below for debugging commands
+
+There are several programs for networking. These need a network card:
+
+* net setup <channel name>: setup the network with the given channel name. This will scan all network nodes in a 17x17x17 area (or 33x33x33 if you have an advanced network card) and if they match the channel name (case sensitive!) then they will be connected. This will also look for crafting stations in that area.
+* net list: list all nodes currently connected to the processor
+* net info: show channel name and number of nodes
+
+Debugging commands:
+
+* db debug <core>: set the specified core in debug mode. If no core was specified then all cores will be set to debug mode. In debug mode all programs run one step at a time (with the 'db s' command) so you can closely examine what is going on
+* db resume <core>: resume the specified core so it runs normally again. Or resume all cores if no core was specified
+* db info: for all cores that are currently in debug mode this shows the next instruction that is about to be executed
+* db last <core>: show the last value (the result of the last opcode) for the core. If no core was specified show the last value for all cores
+* dp s <core>: proceed to the next instruction. This will execute the current instruction for that core and set the instruction pointer to the next instruction. If only one core is in debug mode then you don't have to specify the core
 
 
 ***
